@@ -26,16 +26,16 @@ jobs:
       uses: actions/checkout@v7
       with:
         repository: shym/solo5
-        ref: macos-6
+        ref: cautious-macos
         path: solo5
     - name: Install dependencies
-      run: brew install llvm lld
+      run: brew install zig llvm lld
     - name: Build and install Solo5
       run: |
         set -x
         cd solo5
-        TARGET_CC="$(brew --prefix llvm)/bin/clang -target aarch64-linux-gnu" \
-          TARGET_OBJCOPY="$(brew --prefix llvm)/bin/llvm-objcopy" \
+        TARGET_CC="zig cc -target aarch64-linux-gnu" \
+          TARGET_OBJCOPY="zig objcopy" \
           TARGET_LD="$(brew --prefix lld)/bin/ld.lld" \
           ./configure.sh --prefix="$(opam var prefix)" --disable-elftool
         make -j2
