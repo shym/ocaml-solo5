@@ -35,7 +35,7 @@ jobs:
         set -x
         cd solo5
         TARGET_CC="zig cc -target aarch64-linux-gnu" \
-          TARGET_OBJCOPY="zig objcopy" \
+          TARGET_OBJCOPY="$(brew --prefix llvm)/bin/llvm-objcopy" \
           TARGET_LD="$(brew --prefix lld)/bin/ld.lld" \
           ./configure.sh --prefix="$(opam var prefix)" --disable-elftool
         make -j2
